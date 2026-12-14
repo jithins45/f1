@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = 'jithin93809/f2'
+        DOCKER_IMAGE = "jithin93809/f2"
         IMAGE_TAG = "build-${BUILD_NUMBER}"
     }
 
@@ -15,13 +15,21 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Source code checked out from GitHub'
+                git branch: 'main',
+                    url: 'https://github.com/jithins45/f1'
+            }
+        }
+
+        stage('Check Java and Maven') {
+            steps {
+                bat 'java -version'
+                bat 'mvn -version'
             }
         }
 
         stage('Application Build') {
             steps {
-                echo 'Building Java application...'
+                echo 'Building Simple Calculator application...'
                 bat 'mvn clean package'
             }
         }
@@ -35,7 +43,6 @@ pipeline {
 
         stage('Docker Image Tagging') {
             steps {
-                echo 'Tagging Docker image...'
                 bat 'docker tag %DOCKER_IMAGE%:%IMAGE_TAG% %DOCKER_IMAGE%:latest'
             }
         }
@@ -50,10 +57,10 @@ pipeline {
                     )
                 ]) {
                     bat '''
-                        echo %DOCKER_PASSWORD% | docker login -u %DOCKER_USERNAME% --password-stdin
-                        docker push %DOCKER_IMAGE%:%IMAGE_TAG%
-                        docker push %DOCKER_IMAGE%:latest
-                        docker logout
+                    docker login -u "%DOCKER_USERNAME%" -p "%DOCKER_PASSWORD%"
+                    docker push %DOCKER_IMAGE%:%IMAGE_TAG%
+                    docker push %DOCKER_IMAGE%:latest
+                    docker logout
                     '''
                 }
             }
@@ -64,8 +71,10 @@ pipeline {
         success {
             echo 'Docker image successfully pushed to Docker Hub!'
         }
+
         failure {
             echo 'Pipeline failed. Check the Jenkins console output.'
         }
     }
 }
+
