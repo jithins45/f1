@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = 'jithin93809/f1'
+        DOCKER_IMAGE = 'jithin93809/f2'
         IMAGE_TAG = "build-${BUILD_NUMBER}"
     }
 
@@ -29,7 +29,7 @@ pipeline {
         stage('Docker Image Build') {
             steps {
                 echo 'Building Docker image...'
-                bat 'docker build -t jithin93809/f1:%IMAGE_TAG% .'
+                bat 'docker build -t jithin93809/f2:%IMAGE_TAG% .'
             }
         }
 
