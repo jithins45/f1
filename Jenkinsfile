@@ -7,7 +7,7 @@ pipeline {
     }
 
     environment {
-        DOCKER_IMAGE = 'jithins93809/f1'
+        DOCKER_IMAGE = 'jithin93809/f1'
         IMAGE_TAG = "build-${BUILD_NUMBER}"
     }
 
